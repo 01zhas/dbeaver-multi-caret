@@ -1,0 +1,61 @@
+package dev.multicaret;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+
+import org.junit.Test;
+
+public class TextEditsTest {
+    @Test
+    public void wrapEachKeepsInnerSelection() {
+        TextEdits.Result r = TextEdits.wrapEach("a b c", new int[][] {{0, 1}, {4, 1}}, "(", ")");
+        assertEquals("(a) b (c)", r.text);
+        assertArrayEquals(new int[] {1, 1}, r.selections[0]);
+        assertArrayEquals(new int[] {7, 1}, r.selections[1]);
+    }
+
+    @Test
+    public void wrapEmptySelectionPutsCaretInside() {
+        TextEdits.Result r = TextEdits.wrapEach("x", new int[][] {{1, 0}}, "'", "'");
+        assertEquals("x''", r.text);
+        assertArrayEquals(new int[] {2, 0}, r.selections[0]);
+    }
+
+    @Test
+    public void wrapLinesSkipsBlankAndIndent() {
+        String t = "  a\n\n b ,\nc";
+        TextEdits.Result r = TextEdits.wrapLines(t, 0, t.length(), "(", ")");
+        assertEquals("  (a)\n\n (b ,)\n(c)", r.text);
+    }
+
+    @Test
+    public void caretsAtLineEnds() {
+        int[][] c = TextEdits.caretsAtLineEnds("ab\r\ncd\nef", 0, 7);
+        assertEquals(3, c.length);
+        assertArrayEquals(new int[] {2, 0}, c[0]);
+        assertArrayEquals(new int[] {6, 0}, c[1]);
+    }
+
+    @Test
+    public void linesToIn() {
+        assertEquals("IN ('a', 'it''s', 'b')", TextEdits.linesToList("a\n it's \n\na\nb\n", true, true));
+        assertEquals("1, 2", TextEdits.linesToList("1\n2", false, false));
+    }
+
+    @Test
+    public void numbering() {
+        assertEquals("1,3,5", TextEdits.number("x,x,x", new int[][] {{0, 1}, {2, 1}, {4, 1}}, 1, 2).text);
+    }
+
+    @Test
+    public void cases() {
+        assertEquals("order_id", TextEdits.convertCase("orderId", "snake"));
+        assertEquals("orderId", TextEdits.convertCase("order_id", "camel"));
+        assertEquals("ORDER ID", TextEdits.convertCase("order id", "upper"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void overlapRejected() {
+        TextEdits.mapSelections("abcdef", new int[][] {{0, 3}, {2, 2}}, s -> s);
+    }
+}

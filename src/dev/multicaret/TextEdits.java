@@ -1,0 +1,161 @@
+package dev.multicaret;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Pure text operations over several selections. No SWT or Eclipse types, so they are
+ * unit-testable without a display. A selection is {offset, length}; selections must not overlap.
+ * Every operation returns the new text and the new selections, so the editor adapter can
+ * apply it as one undoable edit.
+ */
+public final class TextEdits {
+    private TextEdits() {
+    }
+
+    public static final class Result {
+        public final String text;
+        public final int[][] selections;
+
+        Result(String text, int[][] selections) {
+            this.text = text;
+            this.selections = selections;
+        }
+    }
+
+    /** Replaces each selection with f(selected text); new selections cover the replacements. */
+    public static Result mapSelections(String text, int[][] sel, java.util.function.UnaryOperator<String> f) {
+        StringBuilder out = new StringBuilder();
+        int[][] next = new int[sel.length][];
+        int pos = 0;
+        for (int i = 0; i < sel.length; i++) {
+            if (sel[i][0] < pos) {
+                throw new IllegalArgumentException("selections overlap or are unsorted");
+            }
+            out.append(text, pos, sel[i][0]);
+            String repl = f.apply(text.substring(sel[i][0], sel[i][0] + sel[i][1]));
+            next[i] = new int[] {out.length(), repl.length()};
+            out.append(repl);
+            pos = sel[i][0] + sel[i][1];
+        }
+        out.append(text.substring(pos));
+        return new Result(out.toString(), next);
+    }
+
+    /** Wraps every selection: "(", ")" or "'" "'" etc. Empty selections are wrapped too, caret goes inside. */
+    public static Result wrapEach(String text, int[][] sel, String open, String close) {
+        Result r = mapSelections(text, sel, s -> open + s + close);
+        int[][] inner = new int[sel.length][];
+        for (int i = 0; i < sel.length; i++) {
+            inner[i] = new int[] {r.selections[i][0] + open.length(), r.selections[i][1] - open.length() - close.length()};
+        }
+        return new Result(r.text, inner);
+    }
+
+    /** Wraps each line touched by the selection (trimming the indent): one pair per line. */
+    public static Result wrapLines(String text, int from, int to, String open, String close) {
+        List<int[]> lines = lineRanges(text, from, to);
+        return wrapEach(text, lines.toArray(new int[0][]), open, close);
+    }
+
+    /** Non-blank lines in [from,to], each without the leading indent and trailing spaces. */
+    public static List<int[]> lineRanges(String text, int from, int to) {
+        List<int[]> out = new ArrayList<>();
+        int start = text.lastIndexOf('\n', Math.max(from - 1, 0));
+        start = (from == 0) ? 0 : start + 1;
+        int p = start;
+        while (p <= text.length()) {
+            int nl = text.indexOf('\n', p);
+            int end = nl < 0 ? text.length() : nl;
+            int a = p;
+            int b = end;
+            while (a < b && Character.isWhitespace(text.charAt(a))) {
+                a++;
+            }
+            while (b > a && Character.isWhitespace(text.charAt(b - 1))) {
+                b--;
+            }
+            if (b > a) {
+                out.add(new int[] {a, b - a});
+            }
+            if (nl < 0 || nl >= to) {
+                break;
+            }
+            p = nl + 1;
+        }
+        return out;
+    }
+
+    /** One caret at the end of each line in [from,to] (like Alt+Shift+I). */
+    public static int[][] caretsAtLineEnds(String text, int from, int to) {
+        List<int[]> out = new ArrayList<>();
+        int p = (from == 0) ? 0 : text.lastIndexOf('\n', from - 1) + 1;
+        while (p <= text.length()) {
+            int nl = text.indexOf('\n', p);
+            int end = nl < 0 ? text.length() : nl;
+            if (end > 0 && text.charAt(end - 1) == '\r') {
+                end--;
+            }
+            out.add(new int[] {end, 0});
+            if (nl < 0 || nl >= to) {
+                break;
+            }
+            p = nl + 1;
+        }
+        return out.toArray(new int[0][]);
+    }
+
+    /** Turns the selected lines into one list: 'a', 'b', 'c' (quote ' escaped). Blank lines and duplicates dropped. */
+    public static String linesToList(String selected, boolean quote, boolean inClause) {
+        List<String> seen = new ArrayList<>();
+        for (String raw : selected.split("\\R")) {
+            String v = raw.trim();
+            if (!v.isEmpty() && !seen.contains(v)) {
+                seen.add(v);
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String v : seen) {
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            sb.append(quote ? "'" + v.replace("'", "''") + "'" : v);
+        }
+        return inClause ? "IN (" + sb + ")" : sb.toString();
+    }
+
+    /** Replaces each selection with start, start+step, ... */
+    public static Result number(String text, int[][] sel, int start, int step) {
+        int[] n = {start};
+        return mapSelections(text, sel, s -> {
+            String v = Integer.toString(n[0]);
+            n[0] += step;
+            return v;
+        });
+    }
+
+    /** Case conversion for names: upper, lower, snake, camel. */
+    public static String convertCase(String s, String mode) {
+        switch (mode) {
+            case "upper":
+                return s.toUpperCase(Locale.ROOT);
+            case "lower":
+                return s.toLowerCase(Locale.ROOT);
+            case "snake":
+                return s.replaceAll("([a-z0-9])([A-Z])", "$1_$2").replaceAll("[\\s-]+", "_").toLowerCase(Locale.ROOT);
+            case "camel": {
+                String[] parts = s.replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT).split("[_\\s-]+");
+                StringBuilder sb = new StringBuilder(parts[0]);
+                for (int i = 1; i < parts.length; i++) {
+                    if (!parts[i].isEmpty()) {
+                        sb.append(Character.toUpperCase(parts[i].charAt(0))).append(parts[i].substring(1));
+                    }
+                }
+                return sb.toString();
+            }
+            default:
+                throw new IllegalArgumentException(mode);
+        }
+    }
+}
