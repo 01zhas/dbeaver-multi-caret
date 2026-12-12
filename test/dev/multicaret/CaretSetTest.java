@@ -66,4 +66,11 @@ public class CaretSetTest {
         assertArrayEquals(new String[] {"a", "b"}, CaretSet.distribute("a\nb\n", 2));
         assertArrayEquals(new String[] {"a\nb\nc", "a\nb\nc"}, CaretSet.distribute("a\nb\nc", 2));
     }
+
+    @Test
+    public void fromRangesKeepsLastAsPrimary() {
+        CaretSet c = CaretSet.fromRanges(new int[][] {{0, 1}, {5, 2}});
+        assertEquals(2, c.size());
+        assertEquals(5, c.last()[0]);
+    }
 }

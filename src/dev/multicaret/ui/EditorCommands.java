@@ -1,0 +1,130 @@
+package dev.multicaret.ui;
+
+import org.eclipse.core.commands.AbstractHandler;
+import org.eclipse.core.commands.ExecutionEvent;
+import org.eclipse.core.commands.ExecutionException;
+import org.eclipse.swt.custom.StyledText;
+import org.eclipse.swt.widgets.Control;
+import org.eclipse.swt.widgets.Display;
+
+import dev.multicaret.CaretSet;
+import dev.multicaret.TextEdits;
+
+/** One handler for all Multi-Caret commands; the command id selects the action. Works on the focused StyledText. */
+public final class EditorCommands extends AbstractHandler {
+    private static final String P = "dev.multicaret.";
+
+    @Override
+    public Object execute(ExecutionEvent event) throws ExecutionException {
+        Control focus = Display.getCurrent().getFocusControl();
+        if (!(focus instanceof StyledText)) {
+            return null;
+        }
+        StyledText t = (StyledText) focus;
+        if (!t.getEditable() && !event.getCommand().getId().startsWith(P + "select")) {
+            return null;
+        }
+        run(event.getCommand().getId().substring(P.length()), t);
+        return null;
+    }
+
+    /** Public for the integration test. */
+    public static void run(String action, StyledText t) {
+        String text = t.getText();
+        int[][] sel = ranges(t);
+        switch (action) {
+            case "selectNext":
+                select(t, CaretSet.fromRanges(sel).addNext(text, true));
+                break;
+            case "selectSkip":
+                select(t, CaretSet.fromRanges(sel).skipNext(text, true));
+                break;
+            case "selectAll":
+                select(t, CaretSet.fromRanges(sel).addAll(text, true));
+                break;
+            case "caretAbove":
+                select(t, CaretSet.fromRanges(sel).addCaretAbove(text));
+                break;
+            case "caretBelow":
+                select(t, CaretSet.fromRanges(sel).addCaretBelow(text));
+                break;
+            case "selectionOnly":
+                select(t, CaretSet.fromRanges(sel).keepLast());
+                break;
+            case "caretsAtLineEnds": {
+                int[] f = {sel[0][0], sel[sel.length - 1][0] + sel[sel.length - 1][1]};
+                int[][] c = TextEdits.caretsAtLineEnds(text, f[0], f[1]);
+                if (c.length > 0) {
+                    t.setSelectionRanges(flat(c));
+                }
+                break;
+            }
+            case "wrapParens": apply(t, TextEdits.wrapEach(text, sorted(sel), "(", ")")); break;
+            case "wrapBrackets": apply(t, TextEdits.wrapEach(text, sorted(sel), "[", "]")); break;
+            case "wrapSingleQuotes": apply(t, TextEdits.wrapEach(text, sorted(sel), "'", "'")); break;
+            case "wrapDoubleQuotes": apply(t, TextEdits.wrapEach(text, sorted(sel), "\"", "\"")); break;
+            case "wrapLinesParens": {
+                int[] f = {sel[0][0], sel[sel.length - 1][0] + sel[sel.length - 1][1]};
+                apply(t, TextEdits.wrapLines(text, f[0], f[1], "(", ")"));
+                break;
+            }
+            case "linesToInList": {
+                int a = sel[0][0], b = sel[sel.length - 1][0] + sel[sel.length - 1][1];
+                if (b > a) {
+                    String r = TextEdits.linesToList(text.substring(a, b), true, true);
+                    t.replaceTextRange(a, b - a, r);
+                    t.setSelectionRange(a, r.length());
+                }
+                break;
+            }
+            case "numberSelections": apply(t, TextEdits.number(text, sorted(sel), 1, 1)); break;
+            default:
+                throw new IllegalArgumentException(action);
+        }
+    }
+
+    static int[][] ranges(StyledText t) {
+        int[] r = t.getSelectionRanges();
+        int[][] out = new int[r.length / 2][];
+        for (int i = 0; i < out.length; i++) {
+            out[i] = new int[] {r[2 * i], r[2 * i + 1]};
+        }
+        return out;
+    }
+
+    static int[][] sorted(int[][] s) {
+        int[][] c = s.clone();
+        java.util.Arrays.sort(c, (x, y) -> Integer.compare(x[0], y[0]));
+        return c;
+    }
+
+    static int[] flat(int[][] s) {
+        int[] f = new int[s.length * 2];
+        for (int i = 0; i < s.length; i++) {
+            f[2 * i] = s[i][0];
+            f[2 * i + 1] = s[i][1];
+        }
+        return f;
+    }
+
+    private static void select(StyledText t, CaretSet set) {
+        t.setSelectionRanges(flat(set.sorted()));
+    }
+
+    /** Replaces only the changed middle of the text: one edit, so one undo step. */
+    private static void apply(StyledText t, TextEdits.Result r) {
+        String old = t.getText();
+        String now = r.text;
+        int p = 0;
+        int max = Math.min(old.length(), now.length());
+        while (p < max && old.charAt(p) == now.charAt(p)) {
+            p++;
+        }
+        int s = 0;
+        while (s < max - p && old.charAt(old.length() - 1 - s) == now.charAt(now.length() - 1 - s)) {
+            s++;
+        }
+        t.replaceTextRange(p, old.length() - p - s, now.substring(p, now.length() - s));
+        t.setSelectionRanges(flat(r.selections));
+    }
+}

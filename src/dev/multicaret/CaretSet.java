@@ -21,6 +21,15 @@ public final class CaretSet {
         return new CaretSet(l);
     }
 
+    /** From editor selection ranges {offset, length}; the last one is the primary selection. */
+    public static CaretSet fromRanges(int[][] ranges) {
+        List<int[]> l = new ArrayList<>();
+        for (int[] r : ranges) {
+            l.add(new int[] {r[0], r[1]});
+        }
+        return new CaretSet(l);
+    }
+
     public int size() {
         return sel.size();
     }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature id="dev.multicaret.feature" label="Multi-Caret for DBeaver" version="0.1.0.qualifier" provider-name="01zhas">
+   <description>Several carets and selections in DBeaver text editors, plus SQL bulk edits: wrap selections, lines to IN list, numbering.</description>
+   <copyright>Copyright (c) 2026 the Multi-Caret contributors</copyright>
+   <license>Apache License 2.0. See the LICENSE file of the project.</license>
+   <plugin id="dev.multicaret.dbeaver" version="0.0.0"/>
+</feature>
