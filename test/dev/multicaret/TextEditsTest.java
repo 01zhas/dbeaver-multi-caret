@@ -7,6 +7,12 @@ import org.junit.Test;
 
 public class TextEditsTest {
     @Test
+    public void selectionEndingAtLineStartDoesNotTouchNextLine() {
+        assertEquals("(a)\nb\n", TextEdits.wrapLines("a\nb\n", 0, 2, "(", ")").text);
+        assertEquals(1, TextEdits.caretsAtLineEnds("a\nb\n", 0, 2).length);
+    }
+
+    @Test
     public void wrapEachKeepsInnerSelection() {
         TextEdits.Result r = TextEdits.wrapEach("a b c", new int[][] {{0, 1}, {4, 1}}, "(", ")");
         assertEquals("(a) b (c)", r.text);
@@ -30,7 +36,7 @@ public class TextEditsTest {
 
     @Test
     public void caretsAtLineEnds() {
-        int[][] c = TextEdits.caretsAtLineEnds("ab\r\ncd\nef", 0, 7);
+        int[][] c = TextEdits.caretsAtLineEnds("ab\r\ncd\nef", 0, 8);
         assertEquals(3, c.length);
         assertArrayEquals(new int[] {2, 0}, c[0]);
         assertArrayEquals(new int[] {6, 0}, c[1]);

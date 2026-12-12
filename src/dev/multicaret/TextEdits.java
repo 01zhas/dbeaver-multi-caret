@@ -79,7 +79,7 @@ public final class TextEdits {
             if (b > a) {
                 out.add(new int[] {a, b - a});
             }
-            if (nl < 0 || nl >= to) {
+            if (nl < 0 || nl + 1 >= to) { // a selection that ends at a line start does not touch that line
                 break;
             }
             p = nl + 1;
@@ -98,7 +98,7 @@ public final class TextEdits {
                 end--;
             }
             out.add(new int[] {end, 0});
-            if (nl < 0 || nl >= to) {
+            if (nl < 0 || nl + 1 >= to) { // a selection that ends at a line start does not touch that line
                 break;
             }
             p = nl + 1;
