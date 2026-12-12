@@ -6,9 +6,8 @@ Bundle-Version: 0.1.0.qualifier
 Bundle-Vendor: 01zhas
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Bundle-ActivationPolicy: lazy
-Automatic-Module-Name: dev.multicaret.dbeaver
+Export-Package: dev.multicaret
 Require-Bundle: org.eclipse.ui,
- org.eclipse.ui.workbench.texteditor,
- org.eclipse.jface.text,
  org.eclipse.core.runtime,
- org.eclipse.core.commands
+ org.eclipse.core.commands,
+ org.eclipse.swt
