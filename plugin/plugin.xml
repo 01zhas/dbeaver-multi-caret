@@ -3,47 +3,102 @@
 <plugin>
    <extension point="org.eclipse.ui.commands">
       <category id="dev.multicaret.category" name="Multi-Caret"/>
-      <command id="dev.multicaret.selectNext" name="Add Next Occurrence" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.selectSkip" name="Skip Occurrence, Select Next" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.selectAll" name="Select All Occurrences" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.caretAbove" name="Add Caret Above" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.caretBelow" name="Add Caret Below" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.selectionOnly" name="Keep Only Last Selection" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.caretsAtLineEnds" name="Carets at End of Selected Lines" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.wrapParens" name="Wrap Each Selection in ( )" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.wrapBrackets" name="Wrap Each Selection in [ ]" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.wrapSingleQuotes" name="Wrap Each Selection in ' '" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.wrapDoubleQuotes" name="Wrap Each Selection in &quot; &quot;" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.wrapLinesParens" name="Wrap Each Line in ( )" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.linesToInList" name="Lines to IN ('a', 'b')" categoryId="dev.multicaret.category"/>
-      <command id="dev.multicaret.numberSelections" name="Number Selections 1, 2, 3" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.addNext" name="Add next occurrence" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.skipNext" name="Skip occurrence (move to next)" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.addAll" name="Select all occurrences" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.removeLast" name="Remove last caret" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.keepLast" name="Keep only the last caret" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.caretAbove" name="Add caret above" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.caretBelow" name="Add caret below" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.caretsAtLineEnds" name="Carets at ends of selected lines" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.wrapParens" name="Wrap each selection in ( )" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.wrapQuotes" name="Wrap each selection in ' '" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.wrapDoubleQuotes" name="Wrap each selection in " "" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.wrapBrackets" name="Wrap each selection in [ ]" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.wrapLinesParens" name="Wrap each selected line in ( )" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.linesToIn" name="Selected lines to IN ('a', 'b')" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.linesToList" name="Selected lines to 'a', 'b'" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.number" name="Number the selections 1, 2, 3" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.upper" name="Selections to UPPER CASE" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.lower" name="Selections to lower case" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.snake" name="Selections to snake_case" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.camel" name="Selections to camelCase" categoryId="dev.multicaret.category"/>
    </extension>
    <extension point="org.eclipse.ui.handlers">
-      <handler commandId="dev.multicaret.selectNext" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.selectSkip" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.selectAll" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.caretAbove" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.caretBelow" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.selectionOnly" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.caretsAtLineEnds" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.wrapParens" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.wrapBrackets" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.wrapSingleQuotes" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.wrapDoubleQuotes" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.wrapLinesParens" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.linesToInList" class="dev.multicaret.ui.EditorCommands"/>
-      <handler commandId="dev.multicaret.numberSelections" class="dev.multicaret.ui.EditorCommands"/>
+      <handler commandId="dev.multicaret.addNext" class="dev.multicaret.ui.CaretHandler:addNext">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.skipNext" class="dev.multicaret.ui.CaretHandler:skipNext">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.addAll" class="dev.multicaret.ui.CaretHandler:addAll">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.removeLast" class="dev.multicaret.ui.CaretHandler:removeLast">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.keepLast" class="dev.multicaret.ui.CaretHandler:keepLast">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.caretAbove" class="dev.multicaret.ui.CaretHandler:caretAbove">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.caretBelow" class="dev.multicaret.ui.CaretHandler:caretBelow">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.caretsAtLineEnds" class="dev.multicaret.ui.CaretHandler:caretsAtLineEnds">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.wrapParens" class="dev.multicaret.ui.CaretHandler:wrapParens">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.wrapQuotes" class="dev.multicaret.ui.CaretHandler:wrapQuotes">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.wrapDoubleQuotes" class="dev.multicaret.ui.CaretHandler:wrapDoubleQuotes">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.wrapBrackets" class="dev.multicaret.ui.CaretHandler:wrapBrackets">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.wrapLinesParens" class="dev.multicaret.ui.CaretHandler:wrapLinesParens">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.linesToIn" class="dev.multicaret.ui.CaretHandler:linesToIn">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.linesToList" class="dev.multicaret.ui.CaretHandler:linesToList">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.number" class="dev.multicaret.ui.CaretHandler:number">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.upper" class="dev.multicaret.ui.CaretHandler:upper">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.lower" class="dev.multicaret.ui.CaretHandler:lower">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.snake" class="dev.multicaret.ui.CaretHandler:snake">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
+      <handler commandId="dev.multicaret.camel" class="dev.multicaret.ui.CaretHandler:camel">
+         <activeWhen><with variable="activePart"><instanceof value="org.eclipse.ui.texteditor.ITextEditor"/></with></activeWhen>
+      </handler>
    </extension>
    <extension point="org.eclipse.ui.bindings">
-      <key commandId="dev.multicaret.selectNext" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+J"/>
-      <key commandId="dev.multicaret.selectSkip" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+J"/>
-      <key commandId="dev.multicaret.selectAll" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+J"/>
-      <key commandId="dev.multicaret.caretAbove" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+ARROW_UP"/>
-      <key commandId="dev.multicaret.caretBelow" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+ARROW_DOWN"/>
-      <key commandId="dev.multicaret.caretsAtLineEnds" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M2+M3+I"/>
+      <key commandId="dev.multicaret.addNext" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+J"/>
+      <key commandId="dev.multicaret.skipNext" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+K"/>
+      <key commandId="dev.multicaret.addAll" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+J"/>
+      <key commandId="dev.multicaret.removeLast" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+J"/>
+      <key commandId="dev.multicaret.keepLast" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+ESC"/>
+      <key commandId="dev.multicaret.caretAbove" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+ARROW_UP"/>
+      <key commandId="dev.multicaret.caretBelow" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+ARROW_DOWN"/>
+      <key commandId="dev.multicaret.caretsAtLineEnds" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+G"/>
       <key commandId="dev.multicaret.wrapParens" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+9"/>
+      <key commandId="dev.multicaret.wrapQuotes" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+'"/>
+      <key commandId="dev.multicaret.wrapDoubleQuotes" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+'"/>
       <key commandId="dev.multicaret.wrapBrackets" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+["/>
-      <key commandId="dev.multicaret.wrapSingleQuotes" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+'"/>
-      <key commandId="dev.multicaret.linesToInList" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+L"/>
+      <key commandId="dev.multicaret.linesToIn" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+I"/>
    </extension>
 </plugin>

@@ -45,6 +45,11 @@ public final class CaretSet {
         return a;
     }
 
+    /** Adds a selection as the new primary one (used when restoring a set read from the editor). */
+    public CaretSet plusRange(int offset, int length) {
+        return plus(offset, length);
+    }
+
     private CaretSet plus(int offset, int length) {
         List<int[]> l = new ArrayList<>(sel);
         l.add(new int[] {offset, length});
