@@ -124,6 +124,8 @@ public final class EditorCommands extends AbstractHandler {
         while (s < max - p && old.charAt(old.length() - 1 - s) == now.charAt(now.length() - 1 - s)) {
             s++;
         }
+        // With several selections active, StyledText.replaceTextRange applies the edit at each of them; collapse first.
+        t.setSelection(p);
         t.replaceTextRange(p, old.length() - p - s, now.substring(p, now.length() - s));
         t.setSelectionRanges(flat(r.selections));
     }
