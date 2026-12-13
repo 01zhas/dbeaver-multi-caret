@@ -11,7 +11,7 @@ Status: working plug-in (commands, key bindings, feature, p2 package). Not yet r
 - `CaretSet`: add/remove caret, next occurrence, skip, all occurrences, caret above/below, Esc keeps last, paste distribution (one line per caret).
 
 ## Plug-in
-`plugin/` (manifest, commands, default key bindings in the text editor scope: Alt+J next occurrence, Ctrl+Alt+Shift+J all, Alt+Shift+I carets at line ends, Ctrl+Alt+9 wrap in parentheses, ...), `src/dev/multicaret/ui` (handler on the focused `StyledText`), `feature/`. `bash build.sh package` builds the p2 ZIP. Verified: `itest/SwtSmoke.java` on real SWT under Xvfb, install via p2 director and start of DBeaver 26.2.4 with a clean log.
+`plugin/` (manifest, commands, default key bindings in the text editor scope: Ctrl/Cmd+Shift+Alt+D next occurrence, +S skip, +A all, +Up/Down caret above/below, +I carets at line ends, +K lines to IN; wrapping is done by typing ( [ { ' " ` over a selection. No Alt+letter or Ctrl+Alt+symbol, so macOS Option and Windows AltGr keep typing characters), `src/dev/multicaret/ui` (handler on the focused `StyledText`), `feature/`. `bash build.sh package` builds the p2 ZIP. Verified: `itest/SwtSmoke.java` on real SWT under Xvfb, install via p2 director and start of DBeaver 26.2.4 with a clean log.
 
 ## Next (UI polish)
 1. Adapter: apply an edit as one undo step, set carets with `StyledText.setSelectionRanges`.

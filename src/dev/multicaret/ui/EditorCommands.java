@@ -63,15 +63,10 @@ public final class EditorCommands extends AbstractHandler {
                 }
                 break;
             }
-            case "wrapParens": apply(t, TextEdits.wrapEach(text, sorted(sel), "(", ")")); break;
-            case "wrapBrackets": apply(t, TextEdits.wrapEach(text, sorted(sel), "[", "]")); break;
-            case "wrapSingleQuotes": apply(t, TextEdits.wrapEach(text, sorted(sel), "'", "'")); break;
-            case "wrapDoubleQuotes": apply(t, TextEdits.wrapEach(text, sorted(sel), "\"", "\"")); break;
-            case "wrapLinesParens": {
-                int[] f = {sel[0][0], sel[sel.length - 1][0] + sel[sel.length - 1][1]};
-                apply(t, TextEdits.wrapLines(text, f[0], f[1], "(", ")"));
-                break;
-            }
+            case "wrapParens": apply(t, wrap(text, sorted(sel), "(", ")")); break;
+            case "wrapBrackets": apply(t, wrap(text, sorted(sel), "[", "]")); break;
+            case "wrapSingleQuotes": apply(t, wrap(text, sorted(sel), "'", "'")); break;
+            case "wrapDoubleQuotes": apply(t, wrap(text, sorted(sel), "\"", "\"")); break;
             case "linesToInList": {
                 int a = sel[0][0], b = sel[sel.length - 1][0] + sel[sel.length - 1][1];
                 if (b > a) {
@@ -85,6 +80,14 @@ public final class EditorCommands extends AbstractHandler {
             default:
                 throw new IllegalArgumentException(action);
         }
+    }
+
+    /** One multi-line selection: wrap every non-blank line and add commas (a, b, c -> 'a', 'b', 'c'); otherwise wrap each selection. */
+    private static TextEdits.Result wrap(String text, int[][] sel, String open, String close) {
+        if (sel.length == 1 && sel[0][1] > 0 && text.substring(sel[0][0], sel[0][0] + sel[0][1]).indexOf('\n') >= 0) {
+            return TextEdits.wrapLines(text, sel[0][0], sel[0][0] + sel[0][1], open, close);
+        }
+        return TextEdits.wrapEach(text, sel, open, close);
     }
 
     static int[][] ranges(StyledText t) {
@@ -132,7 +135,7 @@ public final class EditorCommands extends AbstractHandler {
     }
 
     /** Replaces only the changed middle of the text: one edit, so one undo step. */
-    private static void apply(StyledText t, TextEdits.Result r) {
+    static void apply(StyledText t, TextEdits.Result r) {
         String old = t.getText();
         String now = r.text;
         int p = 0;
