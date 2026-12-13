@@ -38,11 +38,24 @@ public final class CaretSet {
         return sel.get(sel.size() - 1);
     }
 
-    /** Selections sorted by offset, for applying edits. */
+    /**
+     * Selections sorted by offset, for applying edits. A selection that starts inside an earlier one (a caret in a word
+     * that was just selected) and a second caret at the same offset are dropped: edits must not overlap.
+     */
     public int[][] sorted() {
         int[][] a = sel.toArray(new int[0][]);
-        java.util.Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));
-        return a;
+        java.util.Arrays.sort(a, (x, y) -> x[0] != y[0] ? Integer.compare(x[0], y[0]) : Integer.compare(y[1], x[1]));
+        List<int[]> out = new ArrayList<>(a.length);
+        int[] prev = null;
+        for (int[] x : a) {
+            boolean inside = prev != null && x[0] < prev[0] + prev[1];
+            boolean twin = prev != null && x[1] == 0 && prev[1] == 0 && x[0] == prev[0];
+            if (!inside && !twin) {
+                out.add(x);
+                prev = x;
+            }
+        }
+        return out.toArray(new int[0][]);
     }
 
     private CaretSet plus(int offset, int length) {

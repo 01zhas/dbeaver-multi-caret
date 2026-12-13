@@ -82,4 +82,12 @@ public class CaretSetTest {
         CaretSet up = CaretSet.of(17, 0).addCaretAbove(t); // from line 3 col 5 up to line 2
         assertEquals(10, up.last()[0]);
     }
+
+    @Test
+    public void sortedDropsCaretsInsideASelectedWord() {
+        CaretSet s = CaretSet.fromRanges(new int[][] {{1, 0}, {11, 0}, {10, 3}});
+        assertEquals(2, s.sorted().length);
+        assertEquals(10, s.sorted()[1][0]);
+        assertEquals(1, CaretSet.fromRanges(new int[][] {{4, 0}, {4, 0}}).sorted().length);
+    }
 }
