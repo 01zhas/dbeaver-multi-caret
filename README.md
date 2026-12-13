@@ -22,3 +22,7 @@ Status: working plug-in (commands, key bindings, feature, p2 package). Not yet r
 `bash build.sh` (needs JUnit 4).
 
 License: Apache-2.0.
+
+## Mouse access
+
+No shortcuts needed: toolbar button **Multi-Caret** (drop-down with keys), editor context menu **Multi-Caret**, and **Plug-in Shortcuts Cheat Sheet** (context submenu / Help menu).

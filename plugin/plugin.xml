@@ -17,6 +17,8 @@
       <command id="dev.multicaret.wrapLinesParens" name="Wrap Each Line in ( )" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.linesToInList" name="Lines to IN ('a', 'b')" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.numberSelections" name="Number Selections 1, 2, 3" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.menu" name="Multi-Caret Commands" description="Drop-down list of all Multi-Caret commands" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.cheatsheet" name="Plug-in Shortcuts Cheat Sheet" description="Show the shortcuts of all installed plug-ins" categoryId="dev.multicaret.category"/>
    </extension>
    <extension point="org.eclipse.ui.handlers">
       <handler commandId="dev.multicaret.selectNext" class="dev.multicaret.ui.EditorCommands"/>
@@ -33,6 +35,40 @@
       <handler commandId="dev.multicaret.wrapLinesParens" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.linesToInList" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.numberSelections" class="dev.multicaret.ui.EditorCommands"/>
+      <handler commandId="dev.multicaret.menu" class="dev.multicaret.ui.MenuHandler"/>
+      <handler commandId="dev.multicaret.cheatsheet" class="dev.multicaret.ui.CheatSheet"/>
+   </extension>
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution allPopups="false" locationURI="popup:org.jkiss.dbeaver.ui.editors.sql.SQLEditor.EditorContext?after=sql.additions">
+         <menu id="dev.multicaret.contextMenu" label="Multi-Caret">
+            <command commandId="dev.multicaret.selectNext" style="push"/>
+            <command commandId="dev.multicaret.selectSkip" style="push"/>
+            <command commandId="dev.multicaret.selectAll" style="push"/>
+            <command commandId="dev.multicaret.caretAbove" style="push"/>
+            <command commandId="dev.multicaret.caretBelow" style="push"/>
+            <command commandId="dev.multicaret.selectionOnly" style="push"/>
+            <command commandId="dev.multicaret.caretsAtLineEnds" style="push"/>
+            <command commandId="dev.multicaret.wrapParens" style="push"/>
+            <command commandId="dev.multicaret.wrapBrackets" style="push"/>
+            <command commandId="dev.multicaret.wrapSingleQuotes" style="push"/>
+            <command commandId="dev.multicaret.wrapDoubleQuotes" style="push"/>
+            <command commandId="dev.multicaret.wrapLinesParens" style="push"/>
+            <command commandId="dev.multicaret.linesToInList" style="push"/>
+            <command commandId="dev.multicaret.numberSelections" style="push"/>
+            <separator name="dev.multicaret.sep" visible="true"/>
+            <command commandId="dev.multicaret.cheatsheet" style="push"/>
+         </menu>
+      </menuContribution>
+      <menuContribution allPopups="false" locationURI="toolbar:dbeaver-general?after=sql_tools">
+         <command commandId="dev.multicaret.menu" label="Multi-Caret" tooltip="Multi-Caret commands and shortcuts" mode="FORCE_TEXT" style="push">
+            <visibleWhen checkEnabled="true">
+               <reference definitionId="org.jkiss.dbeaver.core.ui.toolbar.general.visible"/>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+      <menuContribution allPopups="false" locationURI="menu:help?after=additions">
+         <command commandId="dev.multicaret.cheatsheet" style="push"/>
+      </menuContribution>
    </extension>
    <extension point="org.eclipse.ui.bindings">
       <key commandId="dev.multicaret.selectNext" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+J"/>
