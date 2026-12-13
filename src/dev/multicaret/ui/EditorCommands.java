@@ -16,6 +16,9 @@ public final class EditorCommands extends AbstractHandler {
 
     @Override
     public Object execute(ExecutionEvent event) throws ExecutionException {
+        if (!org.eclipse.core.runtime.preferences.InstanceScope.INSTANCE.getNode("dev.multicaret.dbeaver").getBoolean("enabled", true)) {
+            return null; // switched off in Preferences > Platypus
+        }
         Control focus = Display.getCurrent().getFocusControl();
         if (!(focus instanceof StyledText)) {
             return null;
