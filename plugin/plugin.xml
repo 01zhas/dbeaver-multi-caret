@@ -17,6 +17,7 @@
       <command id="dev.multicaret.wrapLinesParens" name="Wrap Each Line in ( )" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.linesToInList" name="Lines to IN ('a', 'b')" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.numberSelections" name="Number Selections 1, 2, 3" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.reportIssue" name="Report Multi-Caret Issue..." description="Collect anonymised diagnostics and open a prefilled GitHub issue" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.menu" name="Multi-Caret Commands" description="Drop-down list of all Multi-Caret commands" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.cheatsheet" name="Plug-in Shortcuts Cheat Sheet" description="Show the shortcuts of all installed plug-ins" categoryId="dev.multicaret.category"/>
    </extension>
@@ -37,6 +38,7 @@
       <handler commandId="dev.multicaret.numberSelections" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.menu" class="dev.multicaret.ui.MenuHandler"/>
       <handler commandId="dev.multicaret.cheatsheet" class="dev.multicaret.ui.CheatSheet"/>
+      <handler commandId="dev.multicaret.reportIssue" class="dev.multicaret.ui.ReportIssue"/>
    </extension>
    <extension point="org.eclipse.ui.menus">
       <menuContribution allPopups="false" locationURI="popup:org.jkiss.dbeaver.ui.editors.sql.SQLEditor.EditorContext?after=sql.additions">
@@ -68,6 +70,7 @@
       </menuContribution>
       <menuContribution allPopups="false" locationURI="menu:help?after=additions">
          <command commandId="dev.multicaret.cheatsheet" style="push"/>
+         <command commandId="dev.multicaret.reportIssue" style="push"/>
       </menuContribution>
    </extension>
    <extension point="org.eclipse.ui.bindings">
