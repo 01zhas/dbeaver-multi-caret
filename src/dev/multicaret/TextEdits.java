@@ -108,10 +108,10 @@ public final class TextEdits {
 
     /** Turns the selected lines into one list: 'a', 'b', 'c' (quote ' escaped). Blank lines and duplicates dropped. */
     public static String linesToList(String selected, boolean quote, boolean inClause) {
-        List<String> seen = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.LinkedHashSet<>(); // a list.contains() here is quadratic: 100k ids froze the editor
         for (String raw : selected.split("\\R")) {
             String v = raw.trim();
-            if (!v.isEmpty() && !seen.contains(v)) {
+            if (!v.isEmpty()) {
                 seen.add(v);
             }
         }

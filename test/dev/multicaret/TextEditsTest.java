@@ -64,4 +64,14 @@ public class TextEditsTest {
     public void overlapRejected() {
         TextEdits.mapSelections("abcdef", new int[][] {{0, 3}, {2, 2}}, s -> s);
     }
+
+    @Test(timeout = 5000)
+    public void linesToListHandlesHundredThousandLines() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 100_000; i++) {
+            sb.append(i).append('\n');
+        }
+        String r = TextEdits.linesToList(sb.toString(), false, false);
+        assertEquals(688_888, r.length());
+    }
 }
