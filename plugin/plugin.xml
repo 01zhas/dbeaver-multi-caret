@@ -46,17 +46,22 @@
             <command commandId="dev.multicaret.selectAll" style="push"/>
             <command commandId="dev.multicaret.caretAbove" style="push"/>
             <command commandId="dev.multicaret.caretBelow" style="push"/>
-            <command commandId="dev.multicaret.selectionOnly" style="push"/>
-            <command commandId="dev.multicaret.caretsAtLineEnds" style="push"/>
-            <command commandId="dev.multicaret.wrapParens" style="push"/>
-            <command commandId="dev.multicaret.wrapBrackets" style="push"/>
-            <command commandId="dev.multicaret.wrapSingleQuotes" style="push"/>
-            <command commandId="dev.multicaret.wrapDoubleQuotes" style="push"/>
-            <command commandId="dev.multicaret.wrapLinesParens" style="push"/>
-            <command commandId="dev.multicaret.linesToInList" style="push"/>
-            <command commandId="dev.multicaret.numberSelections" style="push"/>
+            <separator name="dev.multicaret.sepWrap" visible="true"/>
+            <menu id="dev.multicaret.wrapMenu" label="Wrap Selection">
+               <command commandId="dev.multicaret.wrapParens" label="Parentheses ( )" style="push"/>
+               <command commandId="dev.multicaret.wrapBrackets" label="Brackets [ ]" style="push"/>
+               <command commandId="dev.multicaret.wrapSingleQuotes" label="Single Quotes ' '" style="push"/>
+               <command commandId="dev.multicaret.wrapDoubleQuotes" label="Double Quotes &quot; &quot;" style="push"/>
+               <command commandId="dev.multicaret.wrapLinesParens" label="Each Line in ( )" style="push"/>
+            </menu>
+            <menu id="dev.multicaret.moreMenu" label="More">
+               <command commandId="dev.multicaret.selectionOnly" style="push"/>
+               <command commandId="dev.multicaret.caretsAtLineEnds" label="Carets at Line Ends" style="push"/>
+               <command commandId="dev.multicaret.linesToInList" style="push"/>
+               <command commandId="dev.multicaret.numberSelections" style="push"/>
+            </menu>
             <separator name="dev.multicaret.sep" visible="true"/>
-            <command commandId="dev.multicaret.cheatsheet" style="push"/>
+            <command commandId="dev.multicaret.cheatsheet" label="Shortcuts Cheat Sheet" style="push"/>
          </menu>
       </menuContribution>
       <menuContribution allPopups="false" locationURI="toolbar:dbeaver-general?after=sql_tools">

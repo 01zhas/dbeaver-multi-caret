@@ -36,8 +36,9 @@ public final class MenuHandler extends AbstractHandler {
         IBindingService bs = PlatformUI.getWorkbench().getService(IBindingService.class);
         IHandlerService hs = PlatformUI.getWorkbench().getService(IHandlerService.class);
         Menu m = new Menu(d.getActiveShell(), SWT.POP_UP);
-        for (Command c : commands(cs)) {
-            MenuItem mi = new MenuItem(m, SWT.PUSH);
+        List<Command> all = commands(cs);
+        java.util.function.BiConsumer<Menu, Command> add = (parent, c) -> {
+            MenuItem mi = new MenuItem(parent, SWT.PUSH);
             TriggerSequence k = bs.getBestActiveBindingFor(c.getId());
             try {
                 mi.setText(c.getName() + (k == null ? "" : "\t" + k.format()));
@@ -55,11 +56,38 @@ public final class MenuHandler extends AbstractHandler {
                     // not applicable here (no text editor focused)
                 }
             });
+        };
+        for (Command c : all) {
+            if (!WRAP.contains(c.getId()) && !MORE.contains(c.getId())) {
+                add.accept(m, c);
+            }
+        }
+        new MenuItem(m, SWT.SEPARATOR);
+        Menu wrap = submenu(m, "Wrap Selection");
+        Menu more = submenu(m, "More");
+        for (Command c : all) {
+            if (WRAP.contains(c.getId())) {
+                add.accept(wrap, c);
+            } else if (MORE.contains(c.getId())) {
+                add.accept(more, c);
+            }
         }
         m.setLocation(d.getCursorLocation());
         m.setVisible(true);
         return null;
     }
+
+    /** Same grouping as the editor context menu: core commands on top, then Wrap Selection and More submenus. */
+    private static Menu submenu(Menu parent, String text) {
+        MenuItem item = new MenuItem(parent, SWT.CASCADE);
+        item.setText(text);
+        Menu sub = new Menu(parent);
+        item.setMenu(sub);
+        return sub;
+    }
+
+    private static final List<String> WRAP = List.of("dev.multicaret.wrapParens", "dev.multicaret.wrapBrackets", "dev.multicaret.wrapSingleQuotes", "dev.multicaret.wrapDoubleQuotes", "dev.multicaret.wrapLinesParens");
+    private static final List<String> MORE = List.of("dev.multicaret.selectionOnly", "dev.multicaret.caretsAtLineEnds", "dev.multicaret.linesToInList", "dev.multicaret.numberSelections");
 
     static List<Command> commands(ICommandService cs) {
         List<Command> out = new ArrayList<>();
