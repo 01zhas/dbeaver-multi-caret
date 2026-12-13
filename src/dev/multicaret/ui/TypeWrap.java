@@ -29,6 +29,9 @@ public final class TypeWrap implements IStartup {
         if (close == null || !t.getEditable() || t.getSelectionRanges().length <= 2) {
             return;
         }
+        if (!org.eclipse.core.runtime.preferences.InstanceScope.INSTANCE.getNode("dev.multicaret.dbeaver").getBoolean("enabled", true)) {
+            return; // switched off in Preferences > Platypus; read per key so a change applies at once
+        }
         int[][] sel = EditorCommands.ranges(t);
         boolean any = false;
         for (int[] s : sel) {
