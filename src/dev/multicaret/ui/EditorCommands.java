@@ -81,7 +81,7 @@ public final class EditorCommands extends AbstractHandler {
         }
     }
 
-    /** One multi-line selection: wrap every non-blank line (a, b, c -> 'a', 'b', 'c'); otherwise wrap each selection. */
+    /** One multi-line selection: wrap every non-blank line and add commas (a, b, c -> 'a', 'b', 'c'); otherwise wrap each selection. */
     private static TextEdits.Result wrap(String text, int[][] sel, String open, String close) {
         if (sel.length == 1 && sel[0][1] > 0 && text.substring(sel[0][0], sel[0][0] + sel[0][1]).indexOf('\n') >= 0) {
             return TextEdits.wrapLines(text, sel[0][0], sel[0][0] + sel[0][1], open, close);
