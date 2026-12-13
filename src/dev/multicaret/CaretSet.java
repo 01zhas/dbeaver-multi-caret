@@ -150,15 +150,20 @@ public final class CaretSet {
             }
             int ns = nl + 1;
             int ne = text.indexOf('\n', ns);
-            target = ns + Math.min(col, (ne < 0 ? text.length() : ne) - ns);
+            target = ns + Math.min(col, contentEnd(text, ne < 0 ? text.length() : ne) - ns);
         } else {
             if (lineStart == 0) {
                 return this;
             }
             int ps = text.lastIndexOf('\n', lineStart - 2) + 1;
-            target = ps + Math.min(col, lineStart - 1 - ps);
+            target = ps + Math.min(col, contentEnd(text, lineStart - 1) - ps);
         }
         return plus(target, 0);
+    }
+
+    /** End of a line's text: a \r before the line break is not text, the caret must not stand between \r and \n. */
+    private static int contentEnd(String text, int breakAt) {
+        return breakAt > 0 && breakAt <= text.length() && text.charAt(breakAt - 1) == '\r' ? breakAt - 1 : breakAt;
     }
 
     private CaretSet withLast(int offset, int length) {

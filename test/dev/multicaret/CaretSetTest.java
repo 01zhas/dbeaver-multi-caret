@@ -73,4 +73,13 @@ public class CaretSetTest {
         assertEquals(2, c.size());
         assertEquals(5, c.last()[0]);
     }
+
+    @Test
+    public void verticalCaretStaysBeforeCarriageReturn() {
+        String t = "abcdef\r\nab\r\nabcdef";
+        CaretSet down = CaretSet.of(5, 0).addCaretBelow(t); // line 2 is "ab": end is offset 10, before \r
+        assertEquals(10, down.last()[0]);
+        CaretSet up = CaretSet.of(17, 0).addCaretAbove(t); // from line 3 col 5 up to line 2
+        assertEquals(10, up.last()[0]);
+    }
 }
