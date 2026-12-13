@@ -43,7 +43,7 @@ public final class MenuHandler extends AbstractHandler {
             MenuItem mi = new MenuItem(m, SWT.PUSH);
             TriggerSequence k = bs.getBestActiveBindingFor(c.getId());
             try {
-                mi.setText(c.getName() + (k == null ? "" : "\t" + k.format()));
+                mi.setText(c.getName() + (k == null ? "" : "\t" + k.format().replace("\u2191", "Up").replace("\u2193", "Down")));
             } catch (Exception e) {
                 mi.setText(c.getId());
             }

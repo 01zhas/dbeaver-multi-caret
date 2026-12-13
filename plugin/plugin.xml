@@ -73,15 +73,12 @@
       </menuContribution>
    </extension>
    <extension point="org.eclipse.ui.bindings">
-      <key commandId="dev.multicaret.selectNext" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+J"/>
-      <key commandId="dev.multicaret.selectSkip" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+J"/>
-      <key commandId="dev.multicaret.selectAll" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+J"/>
-      <key commandId="dev.multicaret.caretAbove" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+ARROW_UP"/>
-      <key commandId="dev.multicaret.caretBelow" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+M2+ARROW_DOWN"/>
-      <key commandId="dev.multicaret.caretsAtLineEnds" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M2+M3+I"/>
-      <key commandId="dev.multicaret.wrapParens" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+9"/>
-      <key commandId="dev.multicaret.wrapBrackets" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+["/>
-      <key commandId="dev.multicaret.wrapSingleQuotes" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+'"/>
-      <key commandId="dev.multicaret.linesToInList" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+L"/>
+      <key commandId="dev.multicaret.selectNext" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+D"/>
+      <key commandId="dev.multicaret.selectSkip" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+S"/>
+      <key commandId="dev.multicaret.selectAll" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+A"/>
+      <key commandId="dev.multicaret.caretAbove" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+ARROW_UP"/>
+      <key commandId="dev.multicaret.caretBelow" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+ARROW_DOWN"/>
+      <key commandId="dev.multicaret.caretsAtLineEnds" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+I"/>
+      <key commandId="dev.multicaret.linesToInList" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+K"/>
    </extension>
 </plugin>
