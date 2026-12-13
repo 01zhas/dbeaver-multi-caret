@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?eclipse version="3.4"?>
 <plugin>
+   <extension point="org.eclipse.ui.startup">
+      <startup class="dev.multicaret.ui.TypeWrap"/>
+   </extension>
    <extension point="org.eclipse.ui.commands">
       <category id="dev.multicaret.category" name="Multi-Caret"/>
       <command id="dev.multicaret.selectNext" name="Select Next Match" categoryId="dev.multicaret.category"/>

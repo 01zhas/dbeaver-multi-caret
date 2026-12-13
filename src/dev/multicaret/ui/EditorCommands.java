@@ -118,7 +118,7 @@ public final class EditorCommands extends AbstractHandler {
     }
 
     /** Replaces only the changed middle of the text: one edit, so one undo step. */
-    private static void apply(StyledText t, TextEdits.Result r) {
+    static void apply(StyledText t, TextEdits.Result r) {
         String old = t.getText();
         String now = r.text;
         int p = 0;
