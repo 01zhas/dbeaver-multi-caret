@@ -37,10 +37,13 @@ public final class MenuHandler extends AbstractHandler {
         IHandlerService hs = PlatformUI.getWorkbench().getService(IHandlerService.class);
         Menu m = new Menu(d.getActiveShell(), SWT.POP_UP);
         for (Command c : commands(cs)) {
+            if (c.getId().equals("dev.multicaret.caretAbove") || c.getId().equals("dev.multicaret.wrapParens")) {
+                new MenuItem(m, SWT.SEPARATOR);
+            }
             MenuItem mi = new MenuItem(m, SWT.PUSH);
             TriggerSequence k = bs.getBestActiveBindingFor(c.getId());
             try {
-                mi.setText(c.getName() + (k == null ? "" : "\t" + k.format()));
+                mi.setText(c.getName() + (k == null ? "" : "\t" + k.format().replace("\u2191", "Up").replace("\u2193", "Down")));
             } catch (Exception e) {
                 mi.setText(c.getId());
             }
@@ -56,6 +59,16 @@ public final class MenuHandler extends AbstractHandler {
                 }
             });
         }
+        new MenuItem(m, SWT.SEPARATOR);
+        MenuItem sheet = new MenuItem(m, SWT.PUSH);
+        sheet.setText("Plug-in Shortcuts...");
+        sheet.addListener(SWT.Selection, e -> {
+            try {
+                hs.executeCommand("dev.multicaret.cheatsheet", null);
+            } catch (Exception ex) {
+                // no window
+            }
+        });
         m.setLocation(d.getCursorLocation());
         m.setVisible(true);
         return null;
@@ -66,7 +79,7 @@ public final class MenuHandler extends AbstractHandler {
         Category cat = cs.getCategory(CATEGORY);
         for (Command c : cs.getDefinedCommands()) {
             try {
-                if (c.getCategory() == cat && !c.getId().endsWith(".menu") && !c.getId().endsWith(".cheatsheet")) {
+                if (c.getCategory() == cat && ORDER.contains(c.getId())) { // ORDER also drops stale commands DBeaver keeps in workbench.xmi
                     out.add(c);
                 }
             } catch (Exception e) {
@@ -78,5 +91,5 @@ public final class MenuHandler extends AbstractHandler {
     }
 
     /** Same order as in plugin.xml and the editor context menu. */
-    static final List<String> ORDER = List.of("dev.multicaret.selectNext", "dev.multicaret.selectSkip", "dev.multicaret.selectAll", "dev.multicaret.caretAbove", "dev.multicaret.caretBelow", "dev.multicaret.selectionOnly", "dev.multicaret.caretsAtLineEnds", "dev.multicaret.wrapParens", "dev.multicaret.wrapBrackets", "dev.multicaret.wrapSingleQuotes", "dev.multicaret.wrapDoubleQuotes", "dev.multicaret.wrapLinesParens", "dev.multicaret.linesToInList", "dev.multicaret.numberSelections");
+    static final List<String> ORDER = List.of("dev.multicaret.selectNext", "dev.multicaret.selectSkip", "dev.multicaret.selectAll", "dev.multicaret.caretAbove", "dev.multicaret.caretBelow", "dev.multicaret.caretsAtLineEnds", "dev.multicaret.selectionOnly", "dev.multicaret.wrapParens", "dev.multicaret.wrapBrackets", "dev.multicaret.wrapSingleQuotes", "dev.multicaret.wrapDoubleQuotes", "dev.multicaret.linesToInList", "dev.multicaret.numberSelections");
 }
