@@ -25,6 +25,8 @@ Select a word, press **Ctrl+Shift+Alt+D** to add the next match, and type: every
 > [!NOTE]
 > **Not released yet.** The plug-in installs and runs in DBeaver CE 26.2.4 (checked in a real DBeaver on Linux). macOS and Windows are not verified yet. Known problems are in the [issues](https://github.com/01zhas/dbeaver-multi-caret/issues).
 
+<p align="center"><img src="docs/media/mc-next-occurrence.gif" alt="In the DBeaver SQL editor a double-click selects the word name, Ctrl+Shift+Alt+D adds the same word on the next line, and typing title changes both" width="840"></p>
+
 ## Install
 
 There is no public update site yet. Two ways to try it:
@@ -48,6 +50,10 @@ Restart DBeaver after installing. To remove: **Help → Installation Information
 | Back to one caret | **Esc** (keeps the last caret) |
 
 One undo step reverts a whole multi-caret edit. Pasting as many lines as there are carets puts one line in each caret.
+
+<p align="center"><img src="docs/media/mc-in-list.gif" alt="Three selected lines alpha, beta, gamma become IN ('alpha', 'beta', 'gamma') after Ctrl+Shift+Alt+K" width="840"></p>
+
+<p align="center"><img src="docs/media/mc-toolbar-menu.png" alt="The Multi-Caret toolbar drop-down lists every command with its shortcut" width="560"></p>
 
 ## Keyboard
 
