@@ -25,6 +25,7 @@
       <command id="dev.multicaret.selectWordPrev" name="Select Previous Word (all carets)"/>
       <command id="dev.multicaret.menu" name="Multi-Caret" description="Drop-down list of all Multi-Caret commands" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.cheatsheet" name="Plug-in Shortcuts..." description="Show the shortcuts of all installed plug-ins" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.reportIssue" name="Report Multi-Caret Issue..." description="Collect anonymised diagnostics and open a prefilled GitHub issue" categoryId="dev.multicaret.category"/>
    </extension>
    <extension point="org.eclipse.ui.handlers">
       <handler commandId="dev.multicaret.selectNext" class="dev.multicaret.ui.EditorCommands"/>
@@ -46,6 +47,7 @@
       <handler commandId="dev.multicaret.selectWordPrev" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.menu" class="dev.multicaret.ui.MenuHandler"/>
       <handler commandId="dev.multicaret.cheatsheet" class="dev.multicaret.ui.CheatSheet"/>
+      <handler commandId="dev.multicaret.reportIssue" class="dev.multicaret.ui.ReportIssue"/>
    </extension>
    <extension point="org.eclipse.ui.menus">
       <menuContribution allPopups="false" locationURI="popup:org.jkiss.dbeaver.ui.editors.sql.SQLEditor.EditorContext?after=sql.additions">
@@ -78,6 +80,7 @@
       </menuContribution>
       <menuContribution allPopups="false" locationURI="menu:help?after=additions">
          <command commandId="dev.multicaret.cheatsheet" style="push"/>
+         <command commandId="dev.multicaret.reportIssue" style="push"/>
       </menuContribution>
    </extension>
    <extension point="org.eclipse.ui.bindings">
