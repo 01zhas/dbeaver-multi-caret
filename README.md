@@ -1,12 +1,22 @@
-<h1 align="center">Multi-Caret for DBeaver</h1>
+<p align="center"><img src="docs/media/multi-caret-mark.svg" width="88" height="88" alt=""></p>
 
-<p align="center">Edit many places at once in DBeaver text editors, and wrap or reshape SQL lines in one step.</p>
+<h1 align="center">Multi-Caret</h1>
+
+<p align="center"><strong>Edit many places at once in DBeaver text editors, and wrap or reshape SQL lines in one step.</strong></p>
+
+<p align="center">
+  <img alt="Status: not released yet" src="https://img.shields.io/badge/status-not%20released%20yet-orange?style=flat-square"> 
+  <a href="#compatibility"><img alt="DBeaver CE 26.2" src="https://img.shields.io/badge/DBeaver%20CE-26.2-2E8B74?style=flat-square"></a> 
+  <a href="#compatibility"><img alt="Java 21+" src="https://img.shields.io/badge/Java-21%2B-0969da?style=flat-square"></a> 
+  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square"></a> 
+  <a href="https://github.com/01zhas/dbeaver-multi-caret/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/01zhas/dbeaver-multi-caret?style=flat-square"></a>
+</p>
 
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#keyboard">Keyboard</a> ·
-  <a href="#build-and-test">Build and test</a> ·
+  <a href="#build-and-test">Build</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -76,6 +86,21 @@ bash build.sh package     # p2 repository ZIP; needs DBEAVER_DIR or DBEAVER_PLUG
 ```
 
 The editing logic (`TextEdits`, `CaretSet`) has no SWT dependency and is unit tested. `itest/SwtSmoke.java` runs the handlers on real SWT under Xvfb.
+
+## The DBeaver plug-in suite
+
+Six plug-ins by the same author. Each installs and updates on its own; [Platypus](https://github.com/01zhas/dbeaver-platypus) installs them together.
+
+<p align="center"><img src="docs/media/suite.png" alt="Marks of the six plug-ins: SQL Ghost Text, Data Profiler, Workspace Tabs, Multi-Caret, JSON Tools, Platypus" width="900"></p>
+
+| Plug-in | What it adds |
+|---|---|
+| **[SQL Ghost Text](https://github.com/01zhas/dbeaver-sql-autocomplete)** | Finishes the SQL statement you were about to write |
+| **[Data Profiler](https://github.com/01zhas/dbeaver-data-profiler)** | Profile columns and chart results |
+| **[Workspace Tabs](https://github.com/01zhas/dbeaver-workspace-tabs)** | Folders, search and preview for open editors |
+| **Multi-Caret** (this plug-in) | Many carets and one-step SQL wrapping |
+| **[JSON Tools](https://github.com/01zhas/dbeaver-json-tools)** | JSON tree, search and copy path as SQL |
+| **[Platypus](https://github.com/01zhas/dbeaver-platypus)** | One install for the whole suite |
 
 ## Documentation
 
