@@ -81,4 +81,13 @@ public class TextEditsTest {
         String r = TextEdits.linesToList(sb.toString(), false, false);
         assertEquals(688_888, r.length());
     }
+
+    @Test
+    public void wordMoves() {
+        assertEquals(3, TextEdits.nextWord("one two", 0));
+        assertEquals(7, TextEdits.nextWord("one two", 3));
+        assertEquals(4, TextEdits.nextWord("a.b.c", 1) + 2);
+        assertEquals(4, TextEdits.prevWord("one two", 7));
+        assertEquals(0, TextEdits.prevWord("one two", 4));
+    }
 }

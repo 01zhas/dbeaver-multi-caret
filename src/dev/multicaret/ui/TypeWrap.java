@@ -17,7 +17,10 @@ public final class TypeWrap implements IStartup {
     @Override
     public void earlyStartup() {
         Display d = Display.getDefault();
-        d.asyncExec(() -> d.addFilter(SWT.KeyDown, TypeWrap::onKey));
+        d.asyncExec(() -> {
+            d.addFilter(SWT.KeyDown, TypeWrap::onKey);
+            CaretMode.install(d);
+        });
     }
 
     private static void onKey(Event e) {
@@ -30,7 +33,7 @@ public final class TypeWrap implements IStartup {
             return;
         }
         if (!org.eclipse.core.runtime.preferences.InstanceScope.INSTANCE.getNode("dev.multicaret.dbeaver").getBoolean("enabled", true)) {
-            return; // switched off in Preferences > Platypus; read per key so a change applies at once
+            return; // Multi-Caret switched off in Preferences
         }
         int[][] sel = EditorCommands.ranges(t);
         boolean any = false;

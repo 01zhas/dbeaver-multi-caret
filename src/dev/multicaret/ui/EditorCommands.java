@@ -46,7 +46,7 @@ public final class EditorCommands extends AbstractHandler {
                 select(t, CaretSet.fromRanges(sel).addAll(text, true));
                 break;
             case "caretAbove":
-                select(t, CaretSet.fromRanges(sel).addCaretAbove(text));
+                select(t, CaretSet.fromRanges(topFirst(sel)).addCaretAbove(text));
                 break;
             case "caretBelow":
                 select(t, CaretSet.fromRanges(sel).addCaretBelow(text));
@@ -75,6 +75,10 @@ public final class EditorCommands extends AbstractHandler {
                 }
                 break;
             }
+            case "wordNext": moveWords(t, true, false); break;
+            case "wordPrev": moveWords(t, false, false); break;
+            case "selectWordNext": moveWords(t, true, true); break;
+            case "selectWordPrev": moveWords(t, false, true); break;
             case "numberSelections": apply(t, TextEdits.number(text, sorted(sel), 1, 1)); break;
             default:
                 throw new IllegalArgumentException(action);
@@ -87,6 +91,36 @@ public final class EditorCommands extends AbstractHandler {
             return TextEdits.wrapLines(text, sel[0][0], sel[0][0] + sel[0][1], open, close);
         }
         return TextEdits.wrapEach(text, sel, open, close);
+    }
+
+    /** Word move on every caret; StyledText's own word move collapses several carets to one. */
+    private static void moveWords(StyledText t, boolean right, boolean extend) {
+        String text = t.getText();
+        int[][] sel = ranges(t);
+        int[] out = new int[sel.length * 2];
+        for (int i = 0; i < sel.length; i++) {
+            int a = sel[i][0];
+            int b = a + sel[i][1];
+            if (right) {
+                b = TextEdits.nextWord(text, b);
+                a = extend ? a : b;
+            } else {
+                a = TextEdits.prevWord(text, a);
+                b = extend ? b : a;
+            }
+            out[2 * i] = a;
+            out[2 * i + 1] = b - a;
+        }
+        t.setSelectionRanges(out);
+    }
+
+    /** The editor lists selections by position; going up must start from the topmost one, so make it the "last" (primary). */
+    private static int[][] topFirst(int[][] sel) {
+        int[][] r = new int[sel.length][];
+        for (int i = 0; i < sel.length; i++) {
+            r[i] = sel[sel.length - 1 - i];
+        }
+        return r;
     }
 
     static int[][] ranges(StyledText t) {

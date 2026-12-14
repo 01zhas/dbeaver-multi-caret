@@ -19,6 +19,10 @@
       <command id="dev.multicaret.wrapDoubleQuotes" name="Wrap in &quot; &quot;" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.linesToInList" name="Lines to IN (...)" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.numberSelections" name="Number 1, 2, 3" categoryId="dev.multicaret.category"/>
+      <command id="dev.multicaret.wordNext" name="Next Word (all carets)"/>
+      <command id="dev.multicaret.wordPrev" name="Previous Word (all carets)"/>
+      <command id="dev.multicaret.selectWordNext" name="Select Next Word (all carets)"/>
+      <command id="dev.multicaret.selectWordPrev" name="Select Previous Word (all carets)"/>
       <command id="dev.multicaret.menu" name="Multi-Caret" description="Drop-down list of all Multi-Caret commands" categoryId="dev.multicaret.category"/>
       <command id="dev.multicaret.cheatsheet" name="Plug-in Shortcuts..." description="Show the shortcuts of all installed plug-ins" categoryId="dev.multicaret.category"/>
    </extension>
@@ -36,6 +40,10 @@
       <handler commandId="dev.multicaret.wrapDoubleQuotes" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.linesToInList" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.numberSelections" class="dev.multicaret.ui.EditorCommands"/>
+      <handler commandId="dev.multicaret.wordNext" class="dev.multicaret.ui.EditorCommands"/>
+      <handler commandId="dev.multicaret.wordPrev" class="dev.multicaret.ui.EditorCommands"/>
+      <handler commandId="dev.multicaret.selectWordNext" class="dev.multicaret.ui.EditorCommands"/>
+      <handler commandId="dev.multicaret.selectWordPrev" class="dev.multicaret.ui.EditorCommands"/>
       <handler commandId="dev.multicaret.menu" class="dev.multicaret.ui.MenuHandler"/>
       <handler commandId="dev.multicaret.cheatsheet" class="dev.multicaret.ui.CheatSheet"/>
    </extension>
@@ -80,5 +88,20 @@
       <key commandId="dev.multicaret.caretBelow" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+ARROW_DOWN"/>
       <key commandId="dev.multicaret.caretsAtLineEnds" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+I"/>
       <key commandId="dev.multicaret.linesToInList" contextId="org.eclipse.ui.textEditorScope" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+M3+K"/>
+      <key commandId="dev.multicaret.wordNext" contextId="dev.multicaret.multiCaret" platform="win32" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+ARROW_RIGHT"/>
+      <key commandId="dev.multicaret.wordPrev" contextId="dev.multicaret.multiCaret" platform="win32" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+ARROW_LEFT"/>
+      <key commandId="dev.multicaret.selectWordNext" contextId="dev.multicaret.multiCaret" platform="win32" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+ARROW_RIGHT"/>
+      <key commandId="dev.multicaret.selectWordPrev" contextId="dev.multicaret.multiCaret" platform="win32" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+ARROW_LEFT"/>
+      <key commandId="dev.multicaret.wordNext" contextId="dev.multicaret.multiCaret" platform="gtk" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+ARROW_RIGHT"/>
+      <key commandId="dev.multicaret.wordPrev" contextId="dev.multicaret.multiCaret" platform="gtk" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+ARROW_LEFT"/>
+      <key commandId="dev.multicaret.selectWordNext" contextId="dev.multicaret.multiCaret" platform="gtk" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+ARROW_RIGHT"/>
+      <key commandId="dev.multicaret.selectWordPrev" contextId="dev.multicaret.multiCaret" platform="gtk" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M2+ARROW_LEFT"/>
+      <key commandId="dev.multicaret.wordNext" contextId="dev.multicaret.multiCaret" platform="cocoa" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+ARROW_RIGHT"/>
+      <key commandId="dev.multicaret.wordPrev" contextId="dev.multicaret.multiCaret" platform="cocoa" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+ARROW_LEFT"/>
+      <key commandId="dev.multicaret.selectWordNext" contextId="dev.multicaret.multiCaret" platform="cocoa" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+ARROW_RIGHT"/>
+      <key commandId="dev.multicaret.selectWordPrev" contextId="dev.multicaret.multiCaret" platform="cocoa" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M3+M2+ARROW_LEFT"/>
+   </extension>
+   <extension point="org.eclipse.ui.contexts">
+      <context id="dev.multicaret.multiCaret" name="Several carets" parentId="org.eclipse.ui.textEditorScope"/>
    </extension>
 </plugin>
