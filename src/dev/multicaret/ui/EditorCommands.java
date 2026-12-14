@@ -46,7 +46,7 @@ public final class EditorCommands extends AbstractHandler {
                 select(t, CaretSet.fromRanges(sel).addAll(text, true));
                 break;
             case "caretAbove":
-                select(t, CaretSet.fromRanges(sel).addCaretAbove(text));
+                select(t, CaretSet.fromRanges(topFirst(sel)).addCaretAbove(text));
                 break;
             case "caretBelow":
                 select(t, CaretSet.fromRanges(sel).addCaretBelow(text));
@@ -112,6 +112,15 @@ public final class EditorCommands extends AbstractHandler {
             out[2 * i + 1] = b - a;
         }
         t.setSelectionRanges(out);
+    }
+
+    /** The editor lists selections by position; going up must start from the topmost one, so make it the "last" (primary). */
+    private static int[][] topFirst(int[][] sel) {
+        int[][] r = new int[sel.length][];
+        for (int i = 0; i < sel.length; i++) {
+            r[i] = sel[sel.length - 1 - i];
+        }
+        return r;
     }
 
     static int[][] ranges(StyledText t) {
