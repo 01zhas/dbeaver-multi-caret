@@ -9,6 +9,7 @@ import org.eclipse.core.commands.Category;
 import org.eclipse.core.commands.Command;
 import org.eclipse.core.commands.ExecutionEvent;
 import org.eclipse.core.commands.ExecutionException;
+import org.eclipse.jface.bindings.Binding;
 import org.eclipse.jface.bindings.TriggerSequence;
 import org.eclipse.jface.dialogs.Dialog;
 import org.eclipse.jface.dialogs.IDialogConstants;
@@ -33,6 +34,23 @@ public final class CheatSheet extends AbstractHandler {
     @Override
     public Object execute(ExecutionEvent event) throws ExecutionException {
         new Sheet(HandlerUtil.getActiveShell(event)).open();
+        return null;
+    }
+
+    /**
+     * The key of a command in any context: the dialog is opened from the Help menu, where the editor's key context is not
+     * active, so getBestActiveBindingFor finds nothing and every row would read "not assigned".
+     */
+    static TriggerSequence keyFor(IBindingService bs, String commandId) {
+        TriggerSequence active = bs.getBestActiveBindingFor(commandId);
+        if (active != null) {
+            return active;
+        }
+        for (Binding b : bs.getBindings()) {
+            if (b.getParameterizedCommand() != null && commandId.equals(b.getParameterizedCommand().getId())) {
+                return b.getTriggerSequence();
+            }
+        }
         return null;
     }
 
@@ -72,8 +90,8 @@ public final class CheatSheet extends AbstractHandler {
                             || cmd.getId().startsWith("dev.multicaret.") && !MenuHandler.ORDER.contains(cmd.getId())) {
                         continue;
                     }
-                    TriggerSequence k = bs.getBestActiveBindingFor(cmd.getId());
-                    rows.add(new String[] {cat.getName(), cmd.getName(), k == null ? "(set in Preferences > Keys)" : k.format(), String.valueOf(MenuHandler.ORDER.indexOf(cmd.getId()))});
+                    TriggerSequence k = keyFor(bs, cmd.getId());
+                    rows.add(new String[] {cat.getName(), cmd.getName(), k == null ? "not assigned (Preferences > Keys)" : k.format().replace("\u2191", "Up").replace("\u2193", "Down"), String.valueOf(MenuHandler.ORDER.indexOf(cmd.getId()))});
                 } catch (Exception e) {
                     // undefined command: skip
                 }

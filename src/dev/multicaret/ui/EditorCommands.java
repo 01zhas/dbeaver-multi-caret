@@ -37,28 +37,29 @@ public final class EditorCommands extends AbstractHandler {
         int[][] sel = ranges(t);
         switch (action) {
             case "selectNext":
-                select(t, CaretSet.fromRanges(sel).addNext(text, true));
+                select(t, CaretSet.fromRanges(sel).addNext(text, true), sel.length);
                 break;
             case "selectSkip":
-                select(t, CaretSet.fromRanges(sel).skipNext(text, true));
+                select(t, CaretSet.fromRanges(sel).skipNext(text, true), sel.length);
                 break;
             case "selectAll":
-                select(t, CaretSet.fromRanges(sel).addAll(text, true));
+                select(t, CaretSet.fromRanges(sel).addAll(text, true), sel.length);
                 break;
             case "caretAbove":
-                select(t, CaretSet.fromRanges(topFirst(sel)).addCaretAbove(text));
+                select(t, CaretSet.fromRanges(topFirst(sel)).addCaretAbove(text), -1);
                 break;
             case "caretBelow":
-                select(t, CaretSet.fromRanges(sel).addCaretBelow(text));
+                select(t, CaretSet.fromRanges(sel).addCaretBelow(text), -1);
                 break;
             case "selectionOnly":
-                select(t, CaretSet.fromRanges(sel).keepLast());
+                select(t, CaretSet.fromRanges(sel).keepLast(), -1);
                 break;
             case "caretsAtLineEnds": {
                 int[] f = {sel[0][0], sel[sel.length - 1][0] + sel[sel.length - 1][1]};
                 int[][] c = TextEdits.caretsAtLineEnds(text, f[0], f[1]);
                 if (c.length > 0) {
                     t.setSelectionRanges(flat(c));
+                    status(c.length + (c.length == 1 ? " caret" : " carets"));
                 }
                 break;
             }
@@ -147,8 +148,24 @@ public final class EditorCommands extends AbstractHandler {
         return f;
     }
 
-    private static void select(StyledText t, CaretSet set) {
-        t.setSelectionRanges(flat(set.sorted()));
+    /** before: caret count before the command (-1: do not report "no more"). Shows the caret count in the status line. */
+    private static void select(StyledText t, CaretSet set, int before) {
+        int[][] now = set.sorted();
+        t.setSelectionRanges(flat(now));
+        status(before >= 0 && now.length == before ? "No more occurrences" : now.length + (now.length == 1 ? " caret" : " carets"));
+    }
+
+    /** Message in the status line of the active editor; silent where there is none (tests, other parts). */
+    private static void status(String message) {
+        try {
+            org.eclipse.ui.IEditorPart ed = org.eclipse.ui.PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage().getActiveEditor();
+            org.eclipse.ui.texteditor.IEditorStatusLine line = ed == null ? null : ed.getAdapter(org.eclipse.ui.texteditor.IEditorStatusLine.class);
+            if (line != null) {
+                line.setMessage(false, "Multi-Caret: " + message, null);
+            }
+        } catch (RuntimeException e) {
+            // no workbench: nothing to show
+        }
     }
 
     /** Replaces only the changed middle of the text: one edit, so one undo step. */
