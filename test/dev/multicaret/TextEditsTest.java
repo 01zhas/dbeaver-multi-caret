@@ -31,7 +31,14 @@ public class TextEditsTest {
     public void wrapLinesSkipsBlankAndIndent() {
         String t = "  a\n\n b ,\nc";
         TextEdits.Result r = TextEdits.wrapLines(t, 0, t.length(), "(", ")");
-        assertEquals("  (a)\n\n (b ,)\n(c)", r.text);
+        assertEquals("  (a),\n\n (b),\n(c)", r.text);
+    }
+
+    @Test
+    public void wrapLinesAddsCommasBetweenLinesOnly() {
+        TextEdits.Result r = TextEdits.wrapLines("a\nb\nc", 0, 5, "'", "'");
+        assertEquals("'a',\n'b',\n'c'", r.text);
+        assertEquals("'a',\n'b',\n'c'", TextEdits.wrapLines("a,\nb,\nc", 0, 7, "'", "'").text);
     }
 
     @Test
@@ -73,5 +80,14 @@ public class TextEditsTest {
         }
         String r = TextEdits.linesToList(sb.toString(), false, false);
         assertEquals(688_888, r.length());
+    }
+
+    @Test
+    public void wordMoves() {
+        assertEquals(3, TextEdits.nextWord("one two", 0));
+        assertEquals(7, TextEdits.nextWord("one two", 3));
+        assertEquals(4, TextEdits.nextWord("a.b.c", 1) + 2);
+        assertEquals(4, TextEdits.prevWord("one two", 7));
+        assertEquals(0, TextEdits.prevWord("one two", 4));
     }
 }

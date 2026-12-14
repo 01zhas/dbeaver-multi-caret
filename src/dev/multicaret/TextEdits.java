@@ -53,10 +53,27 @@ public final class TextEdits {
         return new Result(r.text, inner);
     }
 
-    /** Wraps each line touched by the selection (trimming the indent): one pair per line. */
+    /**
+     * Wraps each non-blank line touched by the selection and separates them with commas:
+     * a, b, c -> 'a', 'b', 'c'. A comma already at the end of a line is kept, not doubled; the last line gets none.
+     */
     public static Result wrapLines(String text, int from, int to, String open, String close) {
-        List<int[]> lines = lineRanges(text, from, to);
-        return wrapEach(text, lines.toArray(new int[0][]), open, close);
+        int[][] lines = lineRanges(text, from, to).toArray(new int[0][]);
+        int[] n = {0};
+        int[] extra = new int[lines.length];
+        Result r = mapSelections(text, lines, s -> {
+            boolean last = ++n[0] == lines.length;
+            boolean comma = s.endsWith(",");
+            String core = comma ? s.substring(0, s.length() - 1).stripTrailing() : s;
+            boolean add = comma || !last;
+            extra[n[0] - 1] = add ? 1 : 0;
+            return open + core + close + (add ? "," : "");
+        });
+        int[][] inner = new int[lines.length][];
+        for (int i = 0; i < lines.length; i++) {
+            inner[i] = new int[] {r.selections[i][0] + open.length(), r.selections[i][1] - open.length() - close.length() - extra[i]};
+        }
+        return new Result(r.text, inner);
     }
 
     /** Non-blank lines in [from,to], each without the leading indent and trailing spaces. */
@@ -157,5 +174,40 @@ public final class TextEdits {
             default:
                 throw new IllegalArgumentException(mode);
         }
+    }
+
+    private static boolean wordChar(char c) {
+        return Character.isLetterOrDigit(c) || c == '_';
+    }
+
+    /** End of the next word after pos (skips spaces, then one run of word or of other characters), like Ctrl+Right. */
+    public static int nextWord(String text, int pos) {
+        int n = text.length();
+        int p = pos;
+        while (p < n && Character.isWhitespace(text.charAt(p))) {
+            p++;
+        }
+        if (p < n) {
+            boolean w = wordChar(text.charAt(p));
+            while (p < n && !Character.isWhitespace(text.charAt(p)) && wordChar(text.charAt(p)) == w) {
+                p++;
+            }
+        }
+        return p;
+    }
+
+    /** Start of the previous word before pos, like Ctrl+Left. */
+    public static int prevWord(String text, int pos) {
+        int p = pos;
+        while (p > 0 && Character.isWhitespace(text.charAt(p - 1))) {
+            p--;
+        }
+        if (p > 0) {
+            boolean w = wordChar(text.charAt(p - 1));
+            while (p > 0 && !Character.isWhitespace(text.charAt(p - 1)) && wordChar(text.charAt(p - 1)) == w) {
+                p--;
+            }
+        }
+        return p;
     }
 }

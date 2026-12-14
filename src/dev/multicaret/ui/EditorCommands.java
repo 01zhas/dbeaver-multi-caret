@@ -46,7 +46,7 @@ public final class EditorCommands extends AbstractHandler {
                 select(t, CaretSet.fromRanges(sel).addAll(text, true));
                 break;
             case "caretAbove":
-                select(t, CaretSet.fromRanges(sel).addCaretAbove(text));
+                select(t, CaretSet.fromRanges(topFirst(sel)).addCaretAbove(text));
                 break;
             case "caretBelow":
                 select(t, CaretSet.fromRanges(sel).addCaretBelow(text));
@@ -62,15 +62,10 @@ public final class EditorCommands extends AbstractHandler {
                 }
                 break;
             }
-            case "wrapParens": apply(t, TextEdits.wrapEach(text, sorted(sel), "(", ")")); break;
-            case "wrapBrackets": apply(t, TextEdits.wrapEach(text, sorted(sel), "[", "]")); break;
-            case "wrapSingleQuotes": apply(t, TextEdits.wrapEach(text, sorted(sel), "'", "'")); break;
-            case "wrapDoubleQuotes": apply(t, TextEdits.wrapEach(text, sorted(sel), "\"", "\"")); break;
-            case "wrapLinesParens": {
-                int[] f = {sel[0][0], sel[sel.length - 1][0] + sel[sel.length - 1][1]};
-                apply(t, TextEdits.wrapLines(text, f[0], f[1], "(", ")"));
-                break;
-            }
+            case "wrapParens": apply(t, wrap(text, sorted(sel), "(", ")")); break;
+            case "wrapBrackets": apply(t, wrap(text, sorted(sel), "[", "]")); break;
+            case "wrapSingleQuotes": apply(t, wrap(text, sorted(sel), "'", "'")); break;
+            case "wrapDoubleQuotes": apply(t, wrap(text, sorted(sel), "\"", "\"")); break;
             case "linesToInList": {
                 int a = sel[0][0], b = sel[sel.length - 1][0] + sel[sel.length - 1][1];
                 if (b > a) {
@@ -80,10 +75,52 @@ public final class EditorCommands extends AbstractHandler {
                 }
                 break;
             }
+            case "wordNext": moveWords(t, true, false); break;
+            case "wordPrev": moveWords(t, false, false); break;
+            case "selectWordNext": moveWords(t, true, true); break;
+            case "selectWordPrev": moveWords(t, false, true); break;
             case "numberSelections": apply(t, TextEdits.number(text, sorted(sel), 1, 1)); break;
             default:
                 throw new IllegalArgumentException(action);
         }
+    }
+
+    /** One multi-line selection: wrap every non-blank line and add commas (a, b, c -> 'a', 'b', 'c'); otherwise wrap each selection. */
+    private static TextEdits.Result wrap(String text, int[][] sel, String open, String close) {
+        if (sel.length == 1 && sel[0][1] > 0 && text.substring(sel[0][0], sel[0][0] + sel[0][1]).indexOf('\n') >= 0) {
+            return TextEdits.wrapLines(text, sel[0][0], sel[0][0] + sel[0][1], open, close);
+        }
+        return TextEdits.wrapEach(text, sel, open, close);
+    }
+
+    /** Word move on every caret; StyledText's own word move collapses several carets to one. */
+    private static void moveWords(StyledText t, boolean right, boolean extend) {
+        String text = t.getText();
+        int[][] sel = ranges(t);
+        int[] out = new int[sel.length * 2];
+        for (int i = 0; i < sel.length; i++) {
+            int a = sel[i][0];
+            int b = a + sel[i][1];
+            if (right) {
+                b = TextEdits.nextWord(text, b);
+                a = extend ? a : b;
+            } else {
+                a = TextEdits.prevWord(text, a);
+                b = extend ? b : a;
+            }
+            out[2 * i] = a;
+            out[2 * i + 1] = b - a;
+        }
+        t.setSelectionRanges(out);
+    }
+
+    /** The editor lists selections by position; going up must start from the topmost one, so make it the "last" (primary). */
+    private static int[][] topFirst(int[][] sel) {
+        int[][] r = new int[sel.length][];
+        for (int i = 0; i < sel.length; i++) {
+            r[i] = sel[sel.length - 1 - i];
+        }
+        return r;
     }
 
     static int[][] ranges(StyledText t) {
@@ -115,7 +152,7 @@ public final class EditorCommands extends AbstractHandler {
     }
 
     /** Replaces only the changed middle of the text: one edit, so one undo step. */
-    private static void apply(StyledText t, TextEdits.Result r) {
+    static void apply(StyledText t, TextEdits.Result r) {
         String old = t.getText();
         String now = r.text;
         int p = 0;
