@@ -68,7 +68,8 @@ public final class CheatSheet extends AbstractHandler {
                 try {
                     Category cat = cmd.getCategory();
                     if (cat == null || !cat.isDefined() || !CATEGORIES.contains(cat.getName())
-                            || cmd.getId().endsWith(".cheatsheet") || cmd.getId().endsWith(".menu")) {
+                            || cmd.getId().endsWith(".cheatsheet") || cmd.getId().endsWith(".menu")
+                            || cmd.getId().startsWith("dev.multicaret.") && !MenuHandler.ORDER.contains(cmd.getId())) {
                         continue;
                     }
                     TriggerSequence k = bs.getBestActiveBindingFor(cmd.getId());
