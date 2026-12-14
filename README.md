@@ -26,3 +26,7 @@ License: Apache-2.0.
 ## Mouse access
 
 No shortcuts needed: toolbar button **Multi-Caret** (drop-down with keys), editor context menu **Multi-Caret**, and **Plug-in Shortcuts Cheat Sheet** (context submenu / Help menu).
+
+## Caret mode
+
+Press Ctrl twice quickly: Up/Down then add carets (status line shows the mode), Esc finishes and keeps the last caret. With several carets Ctrl+Left/Right (Option+Left/Right on macOS) and the Shift versions move/select by word on every caret. Esc also reduces several carets to one outside the mode.

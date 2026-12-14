@@ -175,4 +175,39 @@ public final class TextEdits {
                 throw new IllegalArgumentException(mode);
         }
     }
+
+    private static boolean wordChar(char c) {
+        return Character.isLetterOrDigit(c) || c == '_';
+    }
+
+    /** End of the next word after pos (skips spaces, then one run of word or of other characters), like Ctrl+Right. */
+    public static int nextWord(String text, int pos) {
+        int n = text.length();
+        int p = pos;
+        while (p < n && Character.isWhitespace(text.charAt(p))) {
+            p++;
+        }
+        if (p < n) {
+            boolean w = wordChar(text.charAt(p));
+            while (p < n && !Character.isWhitespace(text.charAt(p)) && wordChar(text.charAt(p)) == w) {
+                p++;
+            }
+        }
+        return p;
+    }
+
+    /** Start of the previous word before pos, like Ctrl+Left. */
+    public static int prevWord(String text, int pos) {
+        int p = pos;
+        while (p > 0 && Character.isWhitespace(text.charAt(p - 1))) {
+            p--;
+        }
+        if (p > 0) {
+            boolean w = wordChar(text.charAt(p - 1));
+            while (p > 0 && !Character.isWhitespace(text.charAt(p - 1)) && wordChar(text.charAt(p - 1)) == w) {
+                p--;
+            }
+        }
+        return p;
+    }
 }

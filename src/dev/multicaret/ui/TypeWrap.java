@@ -17,7 +17,10 @@ public final class TypeWrap implements IStartup {
     @Override
     public void earlyStartup() {
         Display d = Display.getDefault();
-        d.asyncExec(() -> d.addFilter(SWT.KeyDown, TypeWrap::onKey));
+        d.asyncExec(() -> {
+            d.addFilter(SWT.KeyDown, TypeWrap::onKey);
+            CaretMode.install(d);
+        });
     }
 
     private static void onKey(Event e) {
