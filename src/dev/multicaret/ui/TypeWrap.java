@@ -9,7 +9,7 @@ import org.eclipse.ui.IStartup;
 import dev.multicaret.TextEdits;
 
 /**
- * Typing ( [ { ' " ` with several selections wraps each of them, like VS Code.
+ * Typing ( [ { ' " ` over one or several selections wraps each of them, like VS Code.
  * DBeaver's own bracket inserter knows only one selection and garbles the text, so this runs first
  * (a display filter sees the key before the editor's listeners).
  */
@@ -29,7 +29,7 @@ public final class TypeWrap implements IStartup {
         }
         String close = closing(e.character);
         StyledText t = (StyledText) e.widget;
-        if (close == null || !t.getEditable() || t.getSelectionRanges().length <= 2) {
+        if (close == null || !t.getEditable() || t.getSelectionRanges().length < 2) {
             return;
         }
         if (!org.eclipse.core.runtime.preferences.InstanceScope.INSTANCE.getNode("dev.multicaret.dbeaver").getBoolean("enabled", true)) {
